@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">Resume Screening System</span>
+
+        <a href="/logout" class="btn btn-danger">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center text-primary mb-4">
+            Upload Resume
+        </h2>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Enter Job Skills (comma separated)</label>
+
+                <textarea
+                    name="job_desc"
+                    class="form-control"
+                    rows="4"
+                    placeholder="python, flask, sql, machine learning"
+                    required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Upload Resume PDF</label>
+
+                <input
+                    type="file"
+                    name="resume"
+                    class="form-control"
+                    accept=".pdf"
+                    required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Analyze Resume
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
